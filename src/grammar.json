@@ -23,14 +23,6 @@
         {
           "type": "SYMBOL",
           "name": "table_block"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "vtable_block"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "python_block"
         }
       ]
     },
@@ -96,10 +88,6 @@
         },
         {
           "type": "STRING",
-          "value": "write_all_vtables"
-        },
-        {
-          "type": "STRING",
           "value": "write_all_inputs"
         },
         {
@@ -162,32 +150,7 @@
       "members": [
         {
           "type": "SYMBOL",
-          "name": "type_property"
-        },
-        {
-          "type": "SYMBOL",
           "name": "columns_block"
-        }
-      ]
-    },
-    "type_property": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "STRING",
-          "value": "type"
-        },
-        {
-          "type": "STRING",
-          "value": ":"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "string"
-        },
-        {
-          "type": "STRING",
-          "value": ";"
         }
       ]
     },
@@ -219,56 +182,24 @@
         }
       ]
     },
-    "vtable_block": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "STRING",
-          "value": "vtable"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "identifier"
-        },
-        {
-          "type": "STRING",
-          "value": "{"
-        },
-        {
-          "type": "REPEAT",
-          "content": {
-            "type": "SYMBOL",
-            "name": "_table_property"
-          }
-        },
-        {
-          "type": "STRING",
-          "value": "}"
-        }
-      ]
-    },
     "_table_property": {
       "type": "CHOICE",
       "members": [
         {
           "type": "SYMBOL",
-          "name": "nrows_property"
+          "name": "nrows_definition"
         },
         {
           "type": "SYMBOL",
-          "name": "vtable_property"
+          "name": "dims_block"
         },
         {
           "type": "SYMBOL",
           "name": "columns_block"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "params_block"
         }
       ]
     },
-    "nrows_property": {
+    "nrows_definition": {
       "type": "SEQ",
       "members": [
         {
@@ -280,67 +211,21 @@
           "value": ":"
         },
         {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "SYMBOL",
-              "name": "number"
-            },
-            {
-              "type": "SYMBOL",
-              "name": "identifier"
-            }
-          ]
-        },
-        {
-          "type": "STRING",
-          "value": ";"
-        }
-      ]
-    },
-    "vtable_property": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "STRING",
-          "value": "vtable"
-        },
-        {
-          "type": "STRING",
-          "value": ":"
-        },
-        {
-          "type": "STRING",
-          "value": "{"
-        },
-        {
-          "type": "STRING",
-          "value": "source"
-        },
-        {
-          "type": "STRING",
-          "value": ":"
-        },
-        {
           "type": "SYMBOL",
-          "name": "identifier"
+          "name": "_expression"
         },
         {
           "type": "STRING",
           "value": ";"
-        },
-        {
-          "type": "STRING",
-          "value": "}"
         }
       ]
     },
-    "params_block": {
+    "dims_block": {
       "type": "SEQ",
       "members": [
         {
           "type": "STRING",
-          "value": "params"
+          "value": "dims"
         },
         {
           "type": "STRING",
@@ -354,7 +239,7 @@
           "type": "REPEAT",
           "content": {
             "type": "SYMBOL",
-            "name": "param_definition"
+            "name": "dim_definition"
           }
         },
         {
@@ -363,24 +248,29 @@
         }
       ]
     },
-    "param_definition": {
+    "dim_definition": {
       "type": "SEQ",
       "members": [
-        {
-          "type": "SYMBOL",
-          "name": "identifier"
-        },
         {
           "type": "CHOICE",
           "members": [
             {
               "type": "SYMBOL",
-              "name": "type_annotation"
+              "name": "identifier"
             },
             {
-              "type": "BLANK"
+              "type": "SYMBOL",
+              "name": "string"
             }
           ]
+        },
+        {
+          "type": "STRING",
+          "value": ":"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_expression"
         },
         {
           "type": "STRING",
@@ -471,120 +361,9 @@
         },
         {
           "type": "SYMBOL",
-          "name": "nid"
-        },
-        {
-          "type": "SYMBOL",
           "name": "string"
         }
       ]
-    },
-    "python_block": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "STRING",
-          "value": "python"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "identifier"
-        },
-        {
-          "type": "STRING",
-          "value": "{"
-        },
-        {
-          "type": "REPEAT",
-          "content": {
-            "type": "SYMBOL",
-            "name": "_python_property"
-          }
-        },
-        {
-          "type": "STRING",
-          "value": "}"
-        }
-      ]
-    },
-    "_python_property": {
-      "type": "CHOICE",
-      "members": [
-        {
-          "type": "SYMBOL",
-          "name": "python_path_property"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "source_property"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "script_block"
-        }
-      ]
-    },
-    "python_path_property": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "STRING",
-          "value": "python_path"
-        },
-        {
-          "type": "STRING",
-          "value": ":"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "string"
-        },
-        {
-          "type": "STRING",
-          "value": ";"
-        }
-      ]
-    },
-    "source_property": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "STRING",
-          "value": "source"
-        },
-        {
-          "type": "STRING",
-          "value": ":"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "string"
-        },
-        {
-          "type": "STRING",
-          "value": ";"
-        }
-      ]
-    },
-    "script_block": {
-      "type": "TOKEN",
-      "content": {
-        "type": "SEQ",
-        "members": [
-          {
-            "type": "STRING",
-            "value": "```"
-          },
-          {
-            "type": "PATTERN",
-            "value": "[^`]*(`{1,2}[^`]+)*"
-          },
-          {
-            "type": "STRING",
-            "value": "```"
-          }
-        ]
-      }
     },
     "type_annotation": {
       "type": "SEQ",
@@ -1092,10 +871,6 @@
         },
         {
           "type": "SYMBOL",
-          "name": "nid"
-        },
-        {
-          "type": "SYMBOL",
           "name": "string"
         }
       ]
@@ -1187,57 +962,6 @@
     "colon_index": {
       "type": "STRING",
       "value": ":"
-    },
-    "nid": {
-      "type": "TOKEN",
-      "content": {
-        "type": "SEQ",
-        "members": [
-          {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "SEQ",
-                "members": [
-                  {
-                    "type": "STRING",
-                    "value": "'"
-                  },
-                  {
-                    "type": "PATTERN",
-                    "value": "[^']*"
-                  },
-                  {
-                    "type": "STRING",
-                    "value": "'"
-                  }
-                ]
-              },
-              {
-                "type": "SEQ",
-                "members": [
-                  {
-                    "type": "STRING",
-                    "value": "\""
-                  },
-                  {
-                    "type": "PATTERN",
-                    "value": "[^\"]*"
-                  },
-                  {
-                    "type": "STRING",
-                    "value": "\""
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "STRING",
-            "value": "n"
-          }
-        ]
-      }
     },
     "time_variable": {
       "type": "TOKEN",

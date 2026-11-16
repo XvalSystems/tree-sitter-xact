@@ -10,7 +10,7 @@ module.exports = grammar({
     source_file: ($) => repeat($._top_level_statement),
 
     _top_level_statement: ($) =>
-      choice($.config_block, $.input_block, $.table_block, $.vtable_block, $.python_block),
+      choice($.config_block, $.input_block, $.table_block),
 
     // ─── Config ────────────────────────────────────────────────────
     config_block: ($) =>
@@ -24,7 +24,6 @@ module.exports = grammar({
         "out_dir",
         "out_ft",
         "audit",
-        "write_all_vtables",
         "write_all_inputs",
         "input_dir",
         "out_name",
@@ -37,35 +36,24 @@ module.exports = grammar({
       seq("input", $.identifier, "{", repeat($._input_property), "}"),
 
     _input_property: ($) =>
-      choice($.type_property, $.columns_block),
-
-    type_property: ($) => seq("type", ":", $.string, ";"),
+      choice($.columns_block),
 
     // ─── Table / VTable ────────────────────────────────────────────
     table_block: ($) =>
       seq("table", $.identifier, "{", repeat($._table_property), "}"),
 
-    vtable_block: ($) =>
-      seq("vtable", $.identifier, "{", repeat($._table_property), "}"),
-
     _table_property: ($) =>
-      choice($.nrows_property, $.vtable_property, $.columns_block, $.params_block),
+      choice($.nrows_definition, $.dims_block, $.columns_block),
 
-    nrows_property: ($) =>
-      seq("nrows", ":", choice($.number, $.identifier), ";"),
+    nrows_definition: ($) =>
+      seq("nrows", ":", $._expression, ";"),
 
-    vtable_property: ($) =>
-      seq("vtable", ":", "{", "source", ":", $.identifier, ";", "}"),
+    dims_block: ($) =>
+      seq("dims", ":", "{", repeat($.dim_definition), "}"),
+    
+    dim_definition: ($) =>
+      seq(choice($.identifier, $.string), ":",$._expression, ";"),
 
-    params_block: ($) =>
-      seq("params", ":", "{", repeat($.param_definition), "}"),
-
-    param_definition: ($) =>
-      seq(
-        $.identifier,
-        optional($.type_annotation),
-        ";",
-      ),
 
     // ─── Columns ───────────────────────────────────────────────────
     columns_block: ($) =>
@@ -79,23 +67,8 @@ module.exports = grammar({
         ";",
       ),
 
-    _column_name: ($) => choice($.identifier, $.nid, $.string),
+    _column_name: ($) => choice($.identifier,$.string),
 
-    // ─── Python ──────────────────────────────────────────────────────
-    python_block: ($) =>
-      seq("python", $.identifier, "{", repeat($._python_property), "}"),
-
-    _python_property: ($) =>
-      choice($.python_path_property, $.source_property, $.script_block),
-
-    python_path_property: ($) =>
-      seq("python_path", ":", $.string, ";"),
-
-    source_property: ($) =>
-      seq("source", ":", $.string, ";"),
-
-    script_block: (_) =>
-      token(seq("```", /[^`]*(`{1,2}[^`]+)*/, "```")),
 
     // ─── Type annotations ──────────────────────────────────────────
     type_annotation: ($) =>
@@ -175,7 +148,7 @@ module.exports = grammar({
         ),
       ),
 
-    _name_component: ($) => choice($.identifier, $.nid, $.string),
+    _name_component: ($) => choice($.identifier, $.string),
 
     self_reference: ($) =>
       seq(
@@ -198,18 +171,6 @@ module.exports = grammar({
       ),
 
     colon_index: (_) => ":",
-
-    // ─── NID (name identifier: 'some name'n or "some name"n) ─────
-    nid: (_) =>
-      token(
-        seq(
-          choice(
-            seq("'", /[^']*/, "'"),
-            seq('"', /[^"]*/, '"'),
-          ),
-          "n",
-        ),
-      ),
 
     // ─── Literals ──────────────────────────────────────────────────
     time_variable: (_) => token(choice(/t[0-9]+/, "t")),
