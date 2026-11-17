@@ -1,20 +1,39 @@
-; indents.scm — Tree-sitter indent queries for the xact language
+; indents.scm for xact (nvim-treesitter indent captures)
 
+; Brace-delimited blocks
 [
   (config_block)
   (input_block)
   (table_block)
-  (vtable_block)
-  (python_block)
   (columns_block)
-  (params_block)
-  (vtable_property)
+  (dims_block)
+] @indent.begin
+
+; Multi-line expressions:
+;   name <type>: $fn(
+;       arg,
+;   );
+[
+  (column_definition)
+  (dim_definition)
+  (nrows_definition)
+  (dollar_function)
   (parenthesized_expression)
   (index_expression)
-] @indent
+] @indent.begin
 
+; Closing delimiters line up with the line that opened them
 [
   "}"
   ")"
   "]"
-] @outdent
+] @indent.branch
+
+"}" @indent.end
+
+[
+  (line_comment)
+  (block_comment)
+] @indent.auto
+
+(ERROR) @indent.auto
