@@ -422,6 +422,10 @@
         {
           "type": "identifier",
           "named": true
+        },
+        {
+          "type": "string",
+          "named": true
         }
       ]
     }
@@ -605,6 +609,10 @@
         },
         {
           "type": "nrows_definition",
+          "named": true
+        },
+        {
+          "type": "string",
           "named": true
         }
       ]
