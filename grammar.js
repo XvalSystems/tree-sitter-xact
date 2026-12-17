@@ -33,14 +33,14 @@ module.exports = grammar({
 
     // ─── Input ─────────────────────────────────────────────────────
     input_block: ($) =>
-      seq("input", $.identifier, "{", repeat($._input_property), "}"),
+      seq("input", choice($.identifier, $.string), "{", repeat($._input_property), "}"),
 
     _input_property: ($) =>
       choice($.columns_block),
 
-    // ─── Table / VTable ────────────────────────────────────────────
+    // ─── Table ─────────────────────────────────────────────────────    
     table_block: ($) =>
-      seq("table", $.identifier, "{", repeat($._table_property), "}"),
+      seq("table", choice($.identifier, $.string), "{", repeat($._table_property), "}"),
 
     _table_property: ($) =>
       choice($.nrows_definition, $.dims_block, $.columns_block),
